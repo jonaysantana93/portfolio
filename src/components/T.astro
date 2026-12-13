@@ -1,0 +1,6 @@
+---
+// Texto bilingüe: se pintan los dos idiomas y el CSS oculta el que no está activo
+interface Props { es: string; en: string }
+const { es, en } = Astro.props;
+---
+<span data-l="es">{es}</span><span data-l="en">{en}</span>

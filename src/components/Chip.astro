@@ -1,0 +1,9 @@
+---
+import { docs } from '../data/docs';
+interface Props { name: string; plain?: boolean }
+const { name, plain = false } = Astro.props;
+const url = plain ? undefined : docs[name];
+---
+{url
+  ? <a class="chip chip-link" href={url} target="_blank" rel="noopener" title={`Documentación oficial / Official docs: ${name}`}>{name}</a>
+  : <span class="chip">{name}</span>}

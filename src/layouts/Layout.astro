@@ -1,0 +1,74 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  titleEn: string;
+  description: string;
+  descriptionEn: string;
+}
+const { title, titleEn, description, descriptionEn } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href={`${base}/favicon.ico`} sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
+    <link rel="icon" type="image/png" sizes="192x192" href={`${base}/favicon-192.png`} />
+    <link rel="apple-touch-icon" href={`${base}/apple-touch-icon.png`} />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} data-es={description} data-en={descriptionEn} />
+    <title data-es={title} data-en={titleEn}>{title}</title>
+    <script is:inline>
+      // Tema guardado o preferencia del sistema, antes de pintar la página
+      const saved = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.theme = saved || (prefersDark ? 'dark' : 'light');
+
+      // Idioma guardado o idioma del equipo (español si empieza por "es", si no inglés)
+      const savedLang = localStorage.getItem('lang');
+      const systemLang = (navigator.language || 'es').toLowerCase().startsWith('es') ? 'es' : 'en';
+      document.documentElement.lang = savedLang === 'es' || savedLang === 'en' ? savedLang : systemLang;
+    </script>
+  </head>
+  <body>
+    <slot />
+    <script>
+      // Botón de modo oscuro/claro
+      document.getElementById('theme-toggle')?.addEventListener('click', () => {
+        const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = next;
+        localStorage.setItem('theme', next);
+      });
+
+      // Selector de idioma: actualiza <html lang>, título y descripción
+      const metaTitle = document.querySelector('title')!;
+      const metaDesc = document.querySelector('meta[name="description"]')!;
+      const langBtns = document.querySelectorAll<HTMLButtonElement>('[data-set-lang]');
+      function applyLang() {
+        const lang = document.documentElement.lang === 'en' ? 'en' : 'es';
+        metaTitle.textContent = metaTitle.getAttribute(`data-${lang}`);
+        metaDesc.setAttribute('content', metaDesc.getAttribute(`data-${lang}`) ?? '');
+        langBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.setLang === lang)));
+      }
+      langBtns.forEach((b) =>
+        b.addEventListener('click', () => {
+          document.documentElement.lang = b.dataset.setLang!;
+          localStorage.setItem('lang', b.dataset.setLang!);
+          applyLang();
+        })
+      );
+      applyLang();
+
+      // Animación de entrada al hacer scroll
+      const items = document.querySelectorAll('.reveal');
+      const observer = new IntersectionObserver(
+        (entries) => entries.forEach((e) => e.isIntersecting && e.target.classList.add('visible')),
+        { threshold: 0.12 }
+      );
+      items.forEach((el) => observer.observe(el));
+    </script>
+  </body>
+</html>

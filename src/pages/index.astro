@@ -1,0 +1,297 @@
+---
+import Layout from '../layouts/Layout.astro';
+import T from '../components/T.astro';
+import Chip from '../components/Chip.astro';
+import { projects } from '../data/projects';
+
+const base = import.meta.env.BASE_URL;
+// Solo se muestran los proyectos ya completados (los TODO quedan ocultos)
+const shown = projects
+  .filter((p) => p.status !== 'TODO')
+  .map((p, i) => ({ ...p, id: `proyecto-${i}` }));
+
+const groups = [
+  { es: 'Proyectos personales', en: 'Personal projects', items: shown.filter((p) => p.kind === 'personal') },
+  { es: 'Colaboraciones profesionales', en: 'Professional collaborations', items: shown.filter((p) => p.kind === 'colaboracion') },
+];
+
+const skills = ['Kotlin', 'Jetpack Compose', 'Material 3', 'Clean Architecture', 'MVI / MVVM', 'Koin', 'Ktor', 'Coroutines', 'Firebase', 'Gradle', 'Maven', 'Retrofit', 'CameraX', 'Node.js', 'Express', 'WebSockets', 'Git'];
+
+const experience = [
+  {
+    role: { es: 'Jefe de equipo Android', en: 'Android Team Lead' },
+    company: 'Métrica Consulting',
+    when: { es: 'ago. 2024 – actualidad · Jornada completa · En remoto', en: 'Aug 2024 – present · Full-time · Remote' },
+    text: { es: 'Lidero el equipo Android y participo en el desarrollo de aplicaciones móviles.', en: 'I lead the Android team and take part in mobile app development.' },
+    skills: ['Android', { es: 'Desarrollo de aplicaciones móviles', en: 'Mobile app development' }, { es: 'Gestión de equipos pequeños', en: 'Small team management' }],
+  },
+  {
+    role: { es: 'Mobile Developer · Jefe de proyecto', en: 'Mobile Developer · Project Lead' },
+    company: '2Coders Studio',
+    when: { es: 'oct. 2021 – feb. 2024 · Jornada completa · Las Palmas, España', en: 'Oct 2021 – Feb 2024 · Full-time · Las Palmas, Spain' },
+    text: { es: 'Desarrollo de aplicaciones móviles para Android, con un año como jefe de proyecto.', en: 'Android mobile app development, including one year as project lead.' },
+    skills: ['Kotlin', 'Firebase', 'Gradle', 'Maven', 'Retrofit', 'Git', 'Bitbucket', { es: 'Diseño para Android', en: 'Android design' }],
+  },
+  {
+    role: { es: 'Desarrollador', en: 'Developer' },
+    company: 'DESIC | Consultora Tecnológica',
+    when: { es: 'jun. 2019 – jun. 2021 · Jornada completa · Las Palmas, España', en: 'Jun 2019 – Jun 2021 · Full-time · Las Palmas, Spain' },
+    text: { es: 'Desarrollo de software con Android, Firebase y Gradle, trabajando en equipo.', en: 'Software development with Android, Firebase and Gradle, working in a team.' },
+    skills: ['Firebase', 'Gradle', { es: 'Trabajo en equipo', en: 'Teamwork' }, 'Git', 'Android Development'],
+  },
+];
+
+const education = [
+  {
+    title: { es: 'CFGS Desarrollo de Aplicaciones Multiplataforma (Desarrollo Móvil)', en: 'Higher Vocational Degree in Cross-Platform App Development (Mobile Development)' },
+    school: 'CIFP Villa de Agüimes',
+    when: { es: 'ene. 2016 – mar. 2018', en: 'Jan 2016 – Mar 2018' },
+  },
+  {
+    title: { es: 'Técnico en Sistemas Microinformáticos y Redes', en: 'Vocational Degree in Microcomputer Systems and Networks' },
+    school: 'IES Lomo de la Herradura',
+    when: '2012 – 2014',
+  },
+];
+
+const certifications = [
+  {
+    id: 'cert-0',
+    name: 'SOLID Principles of Object-Oriented Design and Architecture',
+    issuer: 'Udemy',
+    when: { es: 'nov. 2023', en: 'Nov 2023' },
+    hours: '4,5',
+    image: '/certificados/SOLID_CERTIFICATE_UDEMY.jpg',
+  },
+  {
+    id: 'cert-1',
+    name: 'Jetpack Compose: Curso definitivo desde 0 [2023]',
+    issuer: 'Udemy',
+    when: { es: 'sept. 2023', en: 'Sep 2023' },
+    hours: '12',
+    image: '/certificados/JETPACK_COMPOSE_UDEMY.jpg',
+  },
+];
+const imgSrc = (path: string) => `${base.replace(/\/$/, '')}${path}`;
+---
+<Layout
+  title="Jonay Santana González · Desarrollador Android"
+  titleEn="Jonay Santana González · Android Developer"
+  description="Portfolio de Jonay Santana González, desarrollador Android con Kotlin, Jetpack Compose y Clean Architecture, y jefe de equipo."
+  descriptionEn="Portfolio of Jonay Santana González, Android developer working with Kotlin, Jetpack Compose and Clean Architecture, and team lead."
+>
+  <nav class="nav">
+    <div class="wrap">
+      <a class="brand" href={base}>Jonay Santana</a>
+      <ul>
+        <li><a href="#sobre-mi"><T es="Sobre mí" en="About" /></a></li>
+        <li><a href="#proyectos"><T es="Proyectos" en="Projects" /></a></li>
+        <li><a href="#experiencia"><T es="Experiencia" en="Experience" /></a></li>
+        <li><a href="#formacion"><T es="Formación" en="Education" /></a></li>
+        <li><a href="#contacto"><T es="Contacto" en="Contact" /></a></li>
+      </ul>
+      <div class="nav-tools">
+        <div class="lang-switch" role="group" aria-label="Idioma / Language">
+          <button type="button" data-set-lang="es" aria-pressed="true">ES</button>
+          <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button id="theme-toggle" class="theme-btn" aria-label="Cambiar tema / Toggle theme">🌓 <T es="Tema" en="Theme" /></button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="wrap reveal">
+      <p class="eyebrow"><T es="Desarrollador Android · Jefe de equipo" en="Android Developer · Team Lead" /></p>
+      <h1>
+        <T
+          es="Guío a mi equipo para llevar nuestros objetivos a producción."
+          en="I guide my team to take our goals to production."
+        />
+      </h1>
+      <p class="lead">
+        <T
+          es="Apps Android sólidas con Kotlin, Jetpack Compose y Clean Architecture, y objetivos claros para que el equipo avance junto, también en remoto."
+          en="Solid Android apps with Kotlin, Jetpack Compose and Clean Architecture, and clear goals so the team moves forward together, even remotely."
+        />
+      </p>
+    </div>
+  </header>
+
+  <section id="sobre-mi">
+    <div class="wrap">
+      <h2 class="reveal"><T es="Sobre mí" en="About me" /></h2>
+      <div class="reveal about">
+        <p><T
+          es="Soy programador Android y me gusta que el código sea fácil de cambiar. Trabajo con Kotlin y Jetpack Compose, y separo la interfaz, el dominio y los datos con Clean Architecture, para que cada parte pueda probarse y sustituirse sin romper el resto. Koin y Ktor me ayudan a mantener esas piezas conectadas de forma clara."
+          en="I'm an Android developer and I like code that is easy to change. I work with Kotlin and Jetpack Compose, and I separate UI, domain and data with Clean Architecture so each part can be tested and replaced without breaking the rest. Koin and Ktor help me keep those pieces clearly connected."
+        /></p>
+        <p><T
+          es="Con los años he pasado de escribir pantallas a pensar en la arquitectura de la app completa, en cómo se organiza el trabajo y en cómo llevar un proyecto desde la primera versión hasta la tienda. Por eso también me ocupo del backend de mis proyectos, en Node.js, cuando la app necesita datos compartidos o tiempo real."
+          en="Over the years I've gone from building screens to thinking about the architecture of the whole app, how the work is organized, and how to take a project from the first version to the store. That's why I also build the backend of my projects in Node.js when the app needs shared data or real time."
+        /></p>
+        <p><T
+          es="Como jefe de equipo, lo que más me importa es que todos tengan claros los objetivos, que las revisiones de código aporten criterio y que trabajar en remoto no reste comunicación. Disfruto ayudando a otras personas a crecer técnicamente, y eso es lo que me motiva a seguir liderando."
+          en="As a team lead, what matters most to me is that everyone has clear goals, that code reviews bring judgment, and that working remotely doesn't cost communication. I enjoy helping others grow technically, and that's what keeps me leading."
+        /></p>
+        <div class="chips" style="margin-top:20px">
+          {skills.map((s) => <Chip name={s} />)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="proyectos">
+    <div class="wrap">
+      <h2 class="reveal"><T es="Proyectos" en="Projects" /></h2>
+      {groups.map((g) => g.items.length > 0 && (
+        <div class="project-group">
+          <h3 class="group-title reveal"><T es={g.es} en={g.en} /></h3>
+          <div class="grid">
+            {g.items.map((p) => (
+              <div class="reveal">
+                <button type="button" class="card" data-open={p.id} aria-haspopup="dialog">
+                  <span class="status"><T es={p.status} en={p.en?.status ?? p.status} /></span>
+                  <h3>{p.name}</h3>
+                  {p.company && <p class="company">{p.company}</p>}
+                  <p><T es={p.summary} en={p.en?.summary ?? p.summary} /></p>
+                  {p.stack.length > 0 && (
+                    <div class="chips">{p.stack.slice(0, 4).map((s) => <Chip name={s} plain />)}</div>
+                  )}
+                  <span class="status" style="margin-top:auto"><T es="Ver detalles →" en="View details →" /></span>
+                </button>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+
+      {shown.map((p) => (
+        <dialog id={p.id} class="modal" aria-labelledby={`${p.id}-titulo`}>
+          <button type="button" class="modal-close" data-close aria-label="Cerrar / Close">✕</button>
+          <div class="modal-body">
+            {p.image && <img data-src={`${base.replace(/\/$/, '')}${p.image}`} alt={`${p.name}`} width="720" height="1200" />}
+            <span class="status"><T es={p.status} en={p.en?.status ?? p.status} /></span>
+            <h3 id={`${p.id}-titulo`}>{p.name}</h3>
+            {p.company && <p class="company">{p.company}</p>}
+            <p><T es={p.summary} en={p.en?.summary ?? p.summary} /></p>
+            {p.role && <p><strong><T es="Mi papel:" en="My role:" /></strong> <T es={p.role} en={p.en?.role ?? p.role} /></p>}
+            {p.highlights && (
+              <ul>
+                {p.highlights.map((h, i) => <li><T es={h} en={p.en?.highlights?.[i] ?? h} /></li>)}
+              </ul>
+            )}
+            {p.stack.length > 0 && (
+              <div class="chips">{p.stack.map((s) => <Chip name={s} />)}</div>
+            )}
+            {p.links && (
+              <div class="links">
+                {p.links.map((l) => <a href={l.url} target="_blank" rel="noopener">{l.label} →</a>)}
+              </div>
+            )}
+          </div>
+        </dialog>
+      ))}
+    </div>
+  </section>
+
+  <section id="experiencia">
+    <div class="wrap">
+      <h2 class="reveal"><T es="Experiencia" en="Experience" /></h2>
+      <div class="timeline">
+        {experience.map((e) => (
+          <div class="job reveal">
+            <h3><T es={e.role.es} en={e.role.en} /> · {e.company}</h3>
+            <p class="when"><T es={e.when.es} en={e.when.en} /></p>
+            <p><T es={e.text.es} en={e.text.en} /></p>
+            <div class="chips" style="margin-top:10px">
+              {e.skills.map((s) =>
+                typeof s === 'string' ? <Chip name={s} /> : <span class="chip"><T es={s.es} en={s.en} /></span>
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="formacion">
+    <div class="wrap">
+      <h2 class="reveal"><T es="Formación y certificaciones" en="Education and certifications" /></h2>
+      <div class="grid">
+        {education.map((ed) => (
+          <div class="reveal">
+            <article class="card">
+              <span class="status"><T es="Formación" en="Education" /></span>
+              <h3><T es={ed.title.es} en={ed.title.en} /></h3>
+              <p>{ed.school}</p>
+              <p>{typeof ed.when === 'string' ? ed.when : <T es={ed.when.es} en={ed.when.en} />}</p>
+            </article>
+          </div>
+        ))}
+        {certifications.map((c) => (
+          <div class="reveal">
+            <button type="button" class="card" data-open={c.id} aria-haspopup="dialog">
+              <span class="status"><T es="Certificación" en="Certification" /></span>
+              <h3>{c.name}</h3>
+              <p>{c.issuer} · <T es={c.when.es} en={c.when.en} /> · {c.hours} <T es="horas" en="hours" /></p>
+              <span class="status" style="margin-top:auto"><T es="Ver certificado →" en="View certificate →" /></span>
+            </button>
+          </div>
+        ))}
+      </div>
+
+      {certifications.map((c) => (
+        <dialog id={c.id} class="modal" aria-labelledby={`${c.id}-titulo`}>
+          <button type="button" class="modal-close" data-close aria-label="Cerrar / Close">✕</button>
+          <div class="modal-body">
+            <img data-src={imgSrc(c.image)} alt={`Certificado de ${c.name} (${c.issuer})`} width="1600" height="1200" />
+            <h3 id={`${c.id}-titulo`}>{c.name}</h3>
+          </div>
+        </dialog>
+      ))}
+    </div>
+  </section>
+
+  <section id="contacto">
+    <div class="wrap">
+      <div class="contact reveal">
+        <h2><T es="¿Hablamos?" en="Let's talk" /></h2>
+        <p><T es="Abierto a conversaciones sobre desarrollo Android y liderazgo técnico." en="Open to conversations about Android development and technical leadership." /></p>
+        <div class="links">
+          <a href="mailto:jonaysantana93@gmail.com">Email</a>
+          <a href="https://github.com/jonaysantana93" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://linkedin.com/in/jonay-santana-gonzalez" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">© Jonay Santana González · <T es="Portfolio de desarrollo Android" en="Android development portfolio" /></div>
+  </footer>
+
+  <script>
+    // Abre el modal del proyecto y carga la imagen solo en ese momento
+    document.querySelectorAll<HTMLButtonElement>('[data-open]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const dialog = document.getElementById(btn.dataset.open!) as HTMLDialogElement | null;
+        if (!dialog) return;
+        const img = dialog.querySelector<HTMLImageElement>('img[data-src]');
+        if (img && !img.src) img.src = img.dataset.src!;
+        dialog.showModal();
+      });
+    });
+
+    document.querySelectorAll<HTMLButtonElement>('[data-close]').forEach((btn) => {
+      btn.addEventListener('click', () => (btn.closest('dialog') as HTMLDialogElement)?.close());
+    });
+
+    // Cerrar al pulsar fuera del contenido
+    document.querySelectorAll<HTMLDialogElement>('dialog.modal').forEach((d) => {
+      d.addEventListener('click', (e) => {
+        if (e.target === d) d.close();
+      });
+    });
+  </script>
+</Layout>
