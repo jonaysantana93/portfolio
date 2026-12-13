@@ -19,12 +19,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      # Esta acción instala, compila y sube el artefacto de Pages (no hace falta subirlo aparte)
       - uses: withastro/action@v3
         with:
-          node-version: 20
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: dist
+          node-version: 22
 
   deploy:
     needs: build

@@ -113,7 +113,6 @@ export const projects: Project[] = [
     summary: 'API que da soporte a la app Shopping List, con tiempo real y notificaciones push.',
     role: 'Diseño y desarrollo del backend.',
     stack: ['Node.js', 'Express', 'WebSockets', 'Notificaciones push'],
-    links: [{ label: 'GitHub', url: 'https://github.com/jonaysantana93/ShoppingList-API' }],
     highlights: [
       'Cambios de la lista visibles al instante para los miembros del hogar',
       'Notificaciones push cuando alguien añade un elemento',
